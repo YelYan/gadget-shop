@@ -1,4 +1,5 @@
 import { CATEGORIES } from "@/constants/categories";
+import { useCartItemCount } from "@/store/cart-store";
 import { FontAwesome } from "@expo/vector-icons";
 import { Link } from "expo-router";
 import React from "react";
@@ -8,11 +9,11 @@ import {
   Pressable,
   StyleSheet,
   Text,
-  TouchableOpacity,
   View,
 } from "react-native";
 
 const ListHeader = () => {
+  const itemCount = useCartItemCount();
   function handleSignOut() {
     console.log("press sign out");
   }
@@ -40,15 +41,15 @@ const ListHeader = () => {
                     style={{ opacity: pressed ? 0.5 : 1 }}
                   />
                   <View style={styles.badgeContainer}>
-                    <Text style={styles.badgeCount}>1</Text>
+                    <Text style={styles.badgeCount}>{itemCount}</Text>
                   </View>
                 </View>
               )}
             </Pressable>
           </Link>
-          <TouchableOpacity onPress={handleSignOut} style={styles.signoutBtn}>
+          <Pressable onPress={handleSignOut} style={styles.signoutBtn}>
             <FontAwesome name="sign-out" size={25} color={"red"} />
-          </TouchableOpacity>
+          </Pressable>
         </View>
       </View>
       <View style={styles.heroContainer}>
